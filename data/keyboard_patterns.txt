@@ -1,0 +1,8 @@
+# Keyboard rows and columns. Any run of 4+ keys from these (forward or
+# backward) counts as a keyboard walk.
+qwertyuiop
+asdfghjkl
+zxcvbnm
+1234567890
+1qaz2wsx3edc4rfv5tgb
+qazwsxedcrfvtgbyhnujmikolp

@@ -1,0 +1,48 @@
+# Base words that make a password predictable. One per line, lowercase.
+# Keystone blocks a password whose base word (letters only, after undoing
+# leetspeak and stripping the numbers/symbols at the ends) is one of these.
+# Edit this file to tune the policy; no code change needed.
+password
+passw
+welcome
+admin
+administrator
+letmein
+changeme
+login
+default
+secret
+qwerty
+iloveyou
+company
+employee
+office
+team
+user
+guest
+test
+temp
+# Department names from the password-history dataset
+sales
+finance
+operations
+marketing
+hr
+# Seasons and months (season/month + year is a classic pattern)
+spring
+summer
+fall
+autumn
+winter
+january
+february
+march
+april
+may
+june
+july
+august
+september
+october
+november
+december

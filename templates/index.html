@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Change your password · Keystone</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <span class="mark" aria-hidden="true">◆</span>
+    <span class="brand">Keystone</span>
+    <span class="org">IT Account Services</span>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- Form view -->
+    <section id="formView" aria-labelledby="title">
+      <h1 id="title">Change your password</h1>
+      <p class="lede">Pick a new password for your work account. The checklist below shows what it needs, and it updates as you type.</p>
+
+      <div id="errorSummary" class="error-summary" role="alert" tabindex="-1" hidden>
+        <h2 id="errorTitle">There's a problem</h2>
+        <ol id="errorList"></ol>
+      </div>
+
+      <form id="form" novalidate autocomplete="off">
+        <div class="field" id="usernameField">
+          <label for="username">Username</label>
+          <p class="hint" id="usernameHint">The name you sign in with, like jsmith.</p>
+          <p class="field-error" id="usernameError" hidden></p>
+          <input id="username" name="username" type="text" autocomplete="username"
+                 autocapitalize="none" spellcheck="false" aria-describedby="usernameHint usernameError">
+        </div>
+
+        <div class="field" id="passwordField">
+          <label for="password">New password</label>
+          <p class="hint" id="passwordHint">At least {{ min_len }} characters. Spaces are fine. A few random words together is the easiest strong password.</p>
+          <p class="field-error" id="passwordError" hidden></p>
+          <div class="pw-row">
+            <input id="password" name="password" type="password" autocomplete="new-password"
+                   spellcheck="false" aria-describedby="passwordHint passwordError capsWarn checksTitle">
+            <button type="button" class="toggle" id="togglePw" aria-controls="password" aria-pressed="false">Show</button>
+          </div>
+          <p class="caps" id="capsWarn" hidden><span aria-hidden="true">⇪</span> Caps Lock is on</p>
+          <div class="fix-row" id="trimRow" hidden>
+            <button type="button" class="link-btn" id="trimBtn">Remove the extra spaces</button>
+          </div>
+
+          <div class="suggest">
+            <button type="button" class="secondary" id="suggestBtn">Suggest a passphrase</button>
+            <div class="suggest-box" id="suggestBox" hidden>
+              <p class="suggest-label">Try this one (4 random words):</p>
+              <p class="phrase" id="phrase"></p>
+              <div class="suggest-actions">
+                <button type="button" class="secondary" id="useBtn">Use this</button>
+                <button type="button" class="link-btn" id="anotherBtn">Show another</button>
+              </div>
+              <p class="hint">Save it in a password manager, or write it down somewhere safe until you remember it.</p>
+            </div>
+          </div>
+
+          <section class="checks" aria-labelledby="checksTitle">
+            <div class="checks-head">
+              <h2 id="checksTitle">Your password needs to be</h2>
+              <p class="progress-text" id="progressText">0 of {{ checks|length }} done</p>
+            </div>
+            <div class="meter" aria-hidden="true">
+              {% for c in checks %}<span class="seg" data-seg="{{ loop.index0 }}"></span>{% endfor %}
+            </div>
+            <ul class="check-list" id="checkList">
+              {% for id, label in checks %}
+              <li class="check" data-id="{{ id }}" data-state="idle">
+                <span class="icon" aria-hidden="true"></span>
+                <span class="text">
+                  <span class="label">{{ label }}</span>
+                  <span class="state-word sr-only">not checked yet</span>
+                  <span class="detail"></span>
+                </span>
+              </li>
+              {% endfor %}
+            </ul>
+          </section>
+
+          <p class="next" id="nextStep" aria-live="polite"><strong>Next:</strong> <span id="nextText">Type your username, then a new password.</span></p>
+        </div>
+
+        <div class="field" id="confirmField">
+          <label for="confirm">Confirm new password</label>
+          <p class="hint" id="confirmHint">Type it once more so we know there's no typo.</p>
+          <p class="field-error" id="confirmError" hidden></p>
+          <input id="confirm" name="confirm" type="password" autocomplete="new-password"
+                 spellcheck="false" aria-describedby="confirmHint confirmError confirmMatch">
+          <p class="match" id="confirmMatch" aria-live="polite"></p>
+        </div>
+
+        <div class="trouble" id="trouble" hidden>
+          <p><strong>Stuck?</strong> A passphrase of 4 random words passes every rule and is easier to remember than symbols.</p>
+          <button type="button" class="secondary" id="troubleSuggest">Suggest a passphrase</button>
+        </div>
+
+        <button type="submit" class="primary" id="submitBtn">Change password</button>
+        <p class="fine">Locked out or forgot your current password? Contact the IT Help Desk.</p>
+      </form>
+    </section>
+
+    <!-- Success view -->
+    <section id="doneView" class="done" hidden tabindex="-1" aria-labelledby="doneTitle">
+      <p class="done-icon" aria-hidden="true">✓</p>
+      <h1 id="doneTitle">Password changed</h1>
+      <p class="lede">Your new password is now active for <strong id="doneUser"></strong>. Use it the next time you sign in.</p>
+      <ul class="done-list">
+        <li>Save it in your password manager if you use one.</li>
+        <li>Other devices (phone email, Wi-Fi) will ask for the new password.</li>
+      </ul>
+      <button type="button" class="primary" id="againBtn">Done</button>
+    </section>
+  </main>
+
+  <div class="sr-only" id="announcer" aria-live="assertive"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
