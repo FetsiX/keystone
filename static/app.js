@@ -71,6 +71,8 @@
   function clearFieldError(name) {
     $(name + "Field").classList.remove("has-error");
     const e = $(name + "Error"); e.hidden = true; e.textContent = "";
+    // Once every flagged field has been edited, the summary is out of date.
+    if (!document.querySelector(".field.has-error")) $("errorSummary").hidden = true;
   }
 
   function showErrors(problems) {
