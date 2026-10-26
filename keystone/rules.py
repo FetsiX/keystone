@@ -58,15 +58,23 @@ def length_check(pw):
     return True, f"{n} characters"
 
 
+# Plain names for messages (usability test 10/25: "Add a upper" confused the tester).
+TYPE_NAMES = {"upper": "a capital letter", "lower": "a lowercase letter",
+              "number": "a number", "symbol": "a symbol (a space counts)"}
+
+
+def missing_types_text(pw):
+    missing = [TYPE_NAMES[t] for t, ok in char_types(pw).items() if not ok]
+    return " or ".join(missing)
+
+
 def variety_check(pw):
     if len(pw) >= PASSPHRASE_LEN:
         return True, "Not needed at 16+ characters"
-    types = char_types(pw)
-    have = sum(types.values())
-    missing = [t for t, ok in types.items() if not ok]
+    have = sum(char_types(pw).values())
     if have >= TYPES_NEEDED:
-        return True, f"{have} of 4 types"
-    return False, f"{have} of {TYPES_NEEDED} types. Add: {' or '.join(missing)}"
+        return True, f"Has {have} of the 4 kinds"
+    return False, f"Has {have} of the 4 kinds, needs {TYPES_NEEDED}"
 
 
 def username_parts(username):

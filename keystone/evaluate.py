@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 CHECKS = [
     ("length", "12 to 64 characters"),
-    ("variety", "3 of 4: uppercase, lowercase, number, symbol (skip this with 16+ characters)"),
+    ("variety", "At least 3 of these 4: capital letter, lowercase letter, number, symbol (not needed at 16+ characters)"),
     ("username", "Doesn't include your username or name"),
     ("predictable", "Not a common word or easy pattern"),
     ("history", "Not one of your old passwords, or too close to one"),
@@ -93,9 +93,9 @@ def evaluate(store, username, password, confirm="", mode="live"):
     ok, d = rules.variety_check(password)
     states["variety"], details["variety"] = _st(ok), d
     if not ok:
-        missing = [t for t, has in rules.char_types(password).items() if not has]
+        add = rules.missing_types_text(password)
         problems.append(_problem("variety", "password",
-                                 f"Add a {' or '.join(missing)} (or make it 16+ characters, then this rule is skipped).",
+                                 f"Add {add}. Or keep going to {rules.PASSPHRASE_LEN}+ characters and this rule doesn't apply.",
                                  None))
 
     ok, d = rules.username_check(password, username)
@@ -153,6 +153,8 @@ def evaluate(store, username, password, confirm="", mode="live"):
                                  None))
 
     result = _package(states, details, problems, mode, password, confirm)
+    result["types"] = rules.char_types(password)
+    result["passphrase"] = len(password) >= rules.PASSPHRASE_LEN
     if submit and result["status"] == "accepted":
         store.add_password(username, password)
     return result

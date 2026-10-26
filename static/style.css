@@ -170,8 +170,24 @@ button { font: inherit; }
   display: grid; place-items: center; font-size: 2rem; font-weight: 800;
   background: var(--pass); color: var(--paper);
 }
-.done-list { text-align: left; max-width: 26rem; margin: 0 auto 1.75rem; color: var(--muted); }
+.done-next { text-align: left; max-width: 28rem; margin: 0 auto 1.75rem; padding: 1rem 1.1rem;
+  background: var(--bg); border-radius: 8px; }
+.done-next h2 { margin-bottom: .35rem; }
+.done-list { margin: 0; padding-left: 1.2rem; }
+.done-list li { margin: .25rem 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .seg, .icon { transition: background-color .2s, border-color .2s; }
 }
+
+/* Character-type chips (added after the usability test: a skimmer sees what's missing at a glance) */
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .35rem; }
+.chips[hidden] { display: none; }
+.chip { font-size: .8rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px;
+  border: 1.5px solid var(--muted); color: var(--muted); }
+.chip b::before { content: "○"; }
+.chip.have { border-color: var(--pass); color: var(--pass); background: var(--pass-bg); }
+.chip.have b::before { content: "✓"; }
+.chip.need { border-color: var(--fail); color: var(--fail); background: var(--fail-bg); }
+.chip.need b::before { content: "✕"; }
+.chips.off .chip { opacity: .55; }

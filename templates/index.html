@@ -17,7 +17,7 @@
     <!-- Form view -->
     <section id="formView" aria-labelledby="title">
       <h1 id="title">Change your password</h1>
-      <p class="lede">Pick a new password for your work account. The checklist below shows what it needs, and it updates as you type.</p>
+      <p class="lede">This is where you set a new password for your work account. Keystone checks it while you type and tells you exactly what to change. When it's accepted, you're done.</p>
 
       <div id="errorSummary" class="error-summary" role="alert" tabindex="-1" hidden>
         <h2 id="errorTitle">There's a problem</h2>
@@ -76,6 +76,14 @@
                   <span class="label">{{ label }}</span>
                   <span class="state-word sr-only">not checked yet</span>
                   <span class="detail"></span>
+                  {% if id == "variety" %}
+                  <span class="chips" id="typeChips" aria-hidden="true">
+                    <span class="chip" data-type="upper"><b></b> ABC</span>
+                    <span class="chip" data-type="lower"><b></b> abc</span>
+                    <span class="chip" data-type="number"><b></b> 123</span>
+                    <span class="chip" data-type="symbol"><b></b> #!&nbsp;space</span>
+                  </span>
+                  {% endif %}
                 </span>
               </li>
               {% endfor %}
@@ -107,13 +115,17 @@
     <!-- Success view -->
     <section id="doneView" class="done" hidden tabindex="-1" aria-labelledby="doneTitle">
       <p class="done-icon" aria-hidden="true">✓</p>
-      <h1 id="doneTitle">Password changed</h1>
-      <p class="lede">Your new password is now active for <strong id="doneUser"></strong>. Use it the next time you sign in.</p>
-      <ul class="done-list">
-        <li>Save it in your password manager if you use one.</li>
-        <li>Other devices (phone email, Wi-Fi) will ask for the new password.</li>
-      </ul>
-      <button type="button" class="primary" id="againBtn">Done</button>
+      <h1 id="doneTitle">You're all set</h1>
+      <p class="lede">The password for <strong id="doneUser"></strong> is changed. <strong>There's nothing else to do here</strong>, and you can close this page.</p>
+      <div class="done-next">
+        <h2>What happens next</h2>
+        <ul class="done-list">
+          <li>Next time you sign in to your work account, use the new password.</li>
+          <li>Your phone's email and the Wi-Fi will ask for it once. Type the new one there too.</li>
+          <li>Save it in a password manager if you use one.</li>
+        </ul>
+      </div>
+      <button type="button" class="secondary" id="againBtn">Change another password</button>
     </section>
   </main>
 

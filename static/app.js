@@ -39,7 +39,21 @@
     $("nextText").textContent = r.next_step;
     $("nextStep").classList.toggle("good", r.done === r.total && r.problems.length === 0);
     $("trimRow").hidden = !r.problems.some((p) => p.id === "spaces");
+    renderChips(r);
     updateMatch();
+  }
+
+  // ABC / abc / 123 / #! chips under the variety rule
+  function renderChips(r) {
+    const box = $("typeChips");
+    const typing = Boolean(r.types && pw.value);
+    const short = r.checks.find((c) => c.id === "variety").state === "fail"; // only flag missing kinds while the rule fails
+    box.classList.toggle("off", Boolean(r.passphrase));
+    box.querySelectorAll(".chip").forEach((chip) => {
+      const has = typing && r.types[chip.dataset.type];
+      chip.classList.toggle("have", has);
+      chip.classList.toggle("need", typing && !has && short);
+    });
   }
 
   function schedule() {

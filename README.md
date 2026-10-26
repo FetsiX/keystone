@@ -6,7 +6,7 @@
 
 Keystone is the "change your password" screen for an organization. You enter your username and a new
 password, and it checks the password while you type. It tells you exactly what to fix and gives a clear
-**Password changed** or **Not accepted yet** result. Old passwords are stored encrypted, and the screen
+**You're all set** or **things to fix** result. Old passwords are stored encrypted, and the screen
 never shows them to anyone.
 
 ---
@@ -187,6 +187,6 @@ Keystone/
   tests/           automated tests
   docs/
     screenshots/   the finished app
-    usability-test.md   what happened in the usability test and what changed
+    usability-test.md   what happened in the usability test and the two changes it led to
     reflection.md       written reflection
 ```
