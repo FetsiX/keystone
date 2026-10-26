@@ -167,11 +167,11 @@ run on a temporary copy of the database.
 
 ## AI assistance
 
-AI was allowed for this assignment (per the course Coding Support Guide). I used Claude (Anthropic) as a
-coding assistant to write and test the code, the encryption setup and the test suite, and to research the
-sources above. I made the design decisions: the name, the stack, the password rules and the similarity
-approach (from options Claude laid out with sources), and what to change after the usability test. The
-reflection and the usability-test notes are my own.
+AI was allowed on this one (it's in the course Coding Support Guide), so I used Claude as a coding partner.
+It wrote and tested most of the code, set up the encryption and the test suite, and helped me find the
+research. The calls were mine though. I picked the name, the stack, the password rules and how "too
+similar" works from the options it laid out, and I decided what to change after Mark tested it. The
+reflection and the usability notes are my own words, cleaned up a little with AI help.
 
 ---
 
