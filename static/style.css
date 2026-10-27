@@ -1,15 +1,16 @@
 /* Keystone: calm and plain on purpose. Status is always icon + words,
    never color alone. */
-/* Palette: baby blue page, white card, light yellow panels. Baby blue is too
+/* Palette: white page, baby blue card, light yellow panels. Baby blue is too
    light for text on white (under 2:1), so text and outlines use --accent-text. */
 :root {
-  --bg: #a9dcf3;           /* baby blue */
+  --bg: #ffffff;           /* white page */
+  --card: #a9dcf3;         /* baby blue card */
   --paper: #ffffff;
   --soft: #fff8d1;         /* light yellow panels */
   --ink: #10222e;
   --muted: #4f5d66;
   --line: #d7e3ea;
-  --accent: #89cff0;       /* button fill */
+  --accent: #fff3b8;       /* button fill: yellow so it pops on the blue card */
   --accent-ink: #0d2a40;
   --accent-text: #1f5f8b;  /* links, outlines: 6.5:1 on white */
   --pass: #1d6b3a;
@@ -53,7 +54,7 @@ body {
 
 .wrap {
   max-width: 600px; margin: .5rem auto 3rem; padding: 2rem 1.5rem;
-  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card); border: 0; border-radius: var(--radius);
 }
 @media (max-width: 640px) {
   .wrap { margin: .5rem 16px 2rem; padding: 1.5rem 1rem; }
@@ -83,7 +84,7 @@ input:focus, button:focus-visible, .error-summary:focus, .done:focus {
 .pw-row input { flex: 1; min-width: 0; }
 .toggle {
   flex: none; font: inherit; font-weight: 600; padding: 0 1rem; cursor: pointer;
-  color: var(--accent-text); background: transparent; border: 2px solid var(--accent-text); border-radius: 8px;
+  color: var(--accent-text); background: var(--paper); border: 2px solid var(--accent-text); border-radius: 8px;
 }
 .caps { color: var(--pending); background: var(--pending-bg); display: inline-block;
   padding: .15rem .55rem; border-radius: 6px; margin: .5rem 0 0; font-size: .92rem; font-weight: 600; }
@@ -96,7 +97,7 @@ button { font: inherit; }
 .primary:hover { filter: brightness(1.08); }
 .secondary {
   padding: .5rem .9rem; font-weight: 600; cursor: pointer;
-  color: var(--accent-text); background: transparent; border: 2px solid var(--accent-text); border-radius: 8px;
+  color: var(--accent-text); background: var(--paper); border: 2px solid var(--accent-text); border-radius: 8px;
 }
 .link-btn {
   padding: 0; border: 0; background: none; cursor: pointer;
