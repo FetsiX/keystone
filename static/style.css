@@ -24,7 +24,10 @@
   --mono: "Cascadia Mono", Consolas, "Lucida Console", ui-monospace, monospace;
   --serif: var(--mono);
   --sans: var(--mono);
-  --emoji: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  --clip-up: url("img/thumbs-up.png");
+  --clip-down: url("img/thumbs-down.png");
+  --clip-think: url("img/thinking.png");
+  --clip-yay: url("img/all-set.png");
   color-scheme: light;     /* the palette is the brand, so no dark-mode swap */
 }
 
@@ -79,7 +82,7 @@ input:focus, button:focus-visible, .error-summary:focus, .done:focus {
 .field.has-error input { border-color: var(--fail); }
 .field.has-error { border-left: 4px solid var(--fail); padding-left: .9rem; margin-left: -1.1rem; }
 .field-error { color: var(--fail); font-weight: 600; margin: .2rem 0 .5rem; }
-.field-error::before { content: "👎 " / ""; }
+.field-error::before { background-image: var(--clip-down); }
 
 .pw-row { display: flex; gap: .5rem; }
 .pw-row input { flex: 1; min-width: 0; }
@@ -123,21 +126,30 @@ button { font: inherit; }
 .seg.on { background: var(--pass); }
 .check-list { list-style: none; margin: 0; padding: 0; }
 .check { display: flex; gap: .6rem; padding: .35rem 0; align-items: flex-start; }
+/* Status icons are clip-art smileys (comedy; Pixabay, free license). The state is
+   still spelled out in words next to each one, so the joke never carries meaning. */
 .icon {
-  flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; margin-top: -.2rem;
-  display: grid; place-items: center; font-size: 1.3rem; font-weight: 800; font-family: var(--emoji);
-  border: 2px solid var(--muted); color: var(--muted);
+  flex: none; width: 2.8rem; height: 2.3rem; margin-top: -.35rem;
+  display: grid; place-items: center;
 }
+.icon::before {
+  content: ""; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid var(--muted);
+}
+.check[data-state] .icon::before { background: center / contain no-repeat; }
+.check[data-state=pass] .icon::before,
+.check[data-state=fail] .icon::before,
+.check[data-state=pending] .icon::before { width: 100%; height: 100%; border: 0; border-radius: 0; }
+.check[data-state=pass] .icon::before { background-image: var(--clip-up); }
+.check[data-state=fail] .icon::before { background-image: var(--clip-down); }
+.check[data-state=pending] .icon::before { background-image: var(--clip-think); }
 .text { display: flex; flex-direction: column; }
 .detail { font-size: .88rem; color: var(--muted); }
-.check[data-state=pass] .icon { background: var(--pass-bg); border-color: var(--pass); }
-.check[data-state=pass] .icon::before { content: "👍"; }
-.check[data-state=fail] .icon { background: var(--fail-bg); border-color: var(--fail); }
-.check[data-state=fail] .icon::before { content: "👎"; }
 .check[data-state=fail] .label { font-weight: 650; }
 .check[data-state=fail] .detail { color: var(--fail); }
-.check[data-state=pending] .icon { border-style: dotted; border-color: var(--pending); background: var(--pending-bg); }
-.check[data-state=pending] .icon::before { content: "🤔"; }
+.field-error::before, .match.ok::before, .match.no::before {
+  content: ""; display: inline-block; width: 1.7em; height: 1.3em; margin-right: .3em;
+  vertical-align: -.3em; background: center / contain no-repeat;
+}
 
 .next {
   margin: .9rem 0 0; padding: .65rem .85rem; border-radius: 8px;
@@ -146,9 +158,9 @@ button { font: inherit; }
 .next.good { background: var(--pass-bg); }
 .match { margin: .4rem 0 0; font-size: .92rem; min-height: 1.3em; }
 .match.ok { color: var(--pass); }
-.match.ok::before { content: "👍 " / ""; }
+.match.ok::before { background-image: var(--clip-up); }
 .match.no { color: var(--fail); }
-.match.no::before { content: "👎 " / ""; }
+.match.no::before { background-image: var(--clip-down); }
 
 /* Error summary (GOV.UK pattern) */
 .error-summary {
@@ -171,9 +183,8 @@ button { font: inherit; }
 .done { text-align: center; }
 .done:focus { outline: none; }
 .done-icon {
-  width: 4rem; height: 4rem; margin: .5rem auto 1rem; border-radius: 50%;
-  display: grid; place-items: center; font-size: 2.6rem; font-family: var(--emoji);
-  background: var(--pass-bg); border: 3px solid var(--pass);
+  width: 9rem; height: 6.2rem; margin: .5rem auto 1rem;
+  background: var(--clip-yay) center / contain no-repeat;
 }
 .done-next { text-align: left; max-width: 28rem; margin: 0 auto 1.75rem; padding: 1rem 1.1rem;
   background: var(--soft); border-radius: 8px; }
@@ -182,7 +193,7 @@ button { font: inherit; }
 .done-list li { margin: .25rem 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .seg, .icon { transition: background-color .2s, border-color .2s; }
+  .seg { transition: background-color .2s; }
 }
 
 /* Character-type chips (added after the usability test: a skimmer sees what's missing at a glance) */
@@ -192,9 +203,12 @@ button { font: inherit; }
   border: 1.5px solid var(--muted); color: var(--muted); }
 .chip b::before { content: "○"; }
 .chip.have { border-color: var(--pass); color: var(--pass); background: var(--pass-bg); }
-.chip.have b::before { content: "👍"; }
+.chip.have b::before, .chip.need b::before {
+  content: ""; display: inline-block; width: 1.6em; height: 1.1em; vertical-align: -.2em;
+  background: var(--clip-up) center / contain no-repeat;
+}
 .chip.need { border-color: var(--fail); color: var(--fail); background: var(--fail-bg); }
-.chip.need b::before { content: "👎"; }
+.chip.need b::before { background-image: var(--clip-down); }
 .chips.off .chip { opacity: .55; }
 
 /* Corporate stock photos (comedy; decorative only) */

@@ -63,7 +63,9 @@
   const photos = shuffle([site[0], office[0], third]);
   const captions = shuffle(CAPTIONS);
   const strip = document.getElementById("stock");
-  photos.forEach((id, n) => strip.append(figure(id, 400, 300, captions[n])));
+  // Job-site photos get the same deadpan caption every time.
+  photos.forEach((id, n) =>
+    strip.append(figure(id, 400, 300, SITE.includes(id) ? "*corporate stock photo*" : captions[n])));
 
   document.getElementById("stockHero").append(figure(pick(CELEBRATE), 800, 450, pick(CHEERS)));
 })();
