@@ -195,3 +195,25 @@ button { font: inherit; }
 .chip.need { border-color: var(--fail); color: var(--fail); background: var(--fail-bg); }
 .chip.need b::before { content: "✕"; }
 .chips.off .chip { opacity: .55; }
+
+/* Corporate stock photos (comedy; decorative only) */
+.stock {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem;
+  max-width: 600px; margin: 0 auto .75rem; padding: 0 16px;
+}
+.stock-photo { margin: 0; }
+.stock-photo img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 8px; background: var(--card); box-shadow: 0 2px 8px rgb(16 34 46 / .15);
+}
+.stock-photo figcaption { font-size: .78rem; line-height: 1.35; color: var(--muted); margin-top: .35rem; }
+.stock-hero { max-width: 28rem; margin: 0 auto 1.5rem; }
+.stock-hero img { aspect-ratio: 16 / 9; }
+.stock-hero figcaption { font-size: .9rem; color: var(--ink); text-align: center; }
+@media (max-width: 480px) {
+  .stock { gap: .5rem; }
+  .stock-photo figcaption { font-size: .7rem; }
+}
+.tagline { text-align: center; color: var(--muted); font-size: .85rem; margin: -1.5rem 16px 2rem; }
+.tagline p { margin: .2rem 0; }
+.tagline .credit { font-size: .75rem; }

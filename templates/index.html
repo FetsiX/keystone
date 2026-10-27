@@ -13,6 +13,8 @@
     <span class="org">IT Account Services</span>
   </header>
 
+  <section class="stock" id="stock" aria-hidden="true"></section>
+
   <main id="main" class="wrap">
     <!-- Form view -->
     <section id="formView" aria-labelledby="title">
@@ -117,6 +119,7 @@
       <p class="done-icon" aria-hidden="true">✓</p>
       <h1 id="doneTitle">You're all set</h1>
       <p class="lede">The password for <strong id="doneUser"></strong> is changed. <strong>There's nothing else to do here</strong>, and you can close this page.</p>
+      <div class="stock-hero" id="stockHero" aria-hidden="true"></div>
       <div class="done-next">
         <h2>What happens next</h2>
         <ul class="done-list">
@@ -129,7 +132,13 @@
     </section>
   </main>
 
+  <footer class="tagline">
+    <p>Keystone&trade; · Empowering password excellence since today.</p>
+    <p class="credit">Photos: Unsplash</p>
+  </footer>
+
   <div class="sr-only" id="announcer" aria-live="assertive"></div>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <script src="{{ url_for('static', filename='stock.js') }}"></script>
 </body>
 </html>
